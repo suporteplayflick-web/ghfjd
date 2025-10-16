@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clonflix IPTV - Catálogo de Canais</title>
+    
+    <link rel="stylesheet" href="estilos-iptv.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div class="tela-app">
+
+        <header class="cabecalho-principal">
+            <div class="logo">IPTV FLIX</div>
+            
+            <nav class="menu-navegacao">
+                <a href="index.html">PÁGINA INICIAL</a>
+                <a href="guia_canais.html" class="ativo">CANAIS AO VIVO</a>
+                <a href="#series">SÉRIES</a> 
+                <a href="#filmes">FILMES</a> 
+            </nav>
+            
+            <div class="acoes-usuario">
+                <a href="#"><i class="fas fa-search"></i> Busca</a>
+                <a href="#"><i class="fas fa-cog"></i> Config.</a>
+                <a href="#"><img src="perfil.jpg" alt="Perfil" class="icone-perfil"></a>
+            </div>
+        </header>
+
+        <main class="secao-catalogo">
+            
+            <div class="menu-categorias">
+                <div class="busca-categoria">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Buscar em categorias">
+                </div>
+                
+                <div class="lista-categorias">
+                    
+                    <a href="#" class="item-categoria ativo" onclick="selecionarCategoria(this, 'CANAIS | GLOBOS', 'canal_globo.png', 238); return false;">
+                        <span class="nome-categoria">CANAIS | GLOBOS</span>
+                        <span class="contagem">238</span>
+                    </a>
+                    <a href="#" class="item-categoria" onclick="selecionarCategoria(this, 'CANAIS | RECORD', 'canal_record.png', 76); return false;">
+                        <span class="nome-categoria">CANAIS | RECORD</span>
+                        <span class="contagem">76</span>
+                    </a>
+                    <a href="#" class="item-categoria" onclick="selecionarCategoria(this, 'REALITY: A FAZENDA', 'canal_fazenda.png', 6); return false;">
+                        <span class="nome-categoria">REALITY: A FAZENDA</span>
+                        <span class="contagem">6</span>
+                    </a>
+                    <a href="#" class="item-categoria" onclick="selecionarCategoria(this, 'CANAIS | ESPORTES', ['canal_esporte_1.png', 'canal_esporte_2.png', 'canal_esporte_3.png'], 42); return false;">
+                        <span class="nome-categoria">CANAIS | ESPORTES</span>
+                        <span class="contagem">42</span>
+                    </a>
+                    <a href="#" class="item-categoria" onclick="selecionarCategoria(this, 'CANAIS | FILMES', ['canal_filmes_1.png', 'canal_filmes_2.png', 'canal_filmes_3.png'], 73); return false;">
+                        <span class="nome-categoria">CANAIS | FILMES</span>
+                        <span class="contagem">73</span>
+                    </a>
+                    <a href="#" class="item-categoria" onclick="selecionarCategoria(this, 'CANAIS | NOTÍCIAS', ['canal_noticias_1.png', 'canal_noticias_2.png'], 29); return false;">
+                        <span class="nome-categoria">CANAIS | NOTÍCIAS</span>
+                        <span class="contagem">29</span>
+                    </a>
+                    <a href="#" class="item-categoria" onclick="selecionarCategoria(this, 'CANAIS | INFANTIL', ['canal_infantil_1.png', 'canal_infantil_2.png'], 46); return false;">
+                        <span class="nome-categoria">CANAIS | INFANTIL</span>
+                        <span class="contagem">46</span>
+                    </a>
+                    <a href="#" class="item-categoria" onclick="selecionarCategoria(this, 'CANAIS | ABERTOS', ['canal_aberto_1.png', 'canal_aberto_2.png'], 119); return false;">
+                        <span class="nome-categoria">CANAIS | ABERTOS</span>
+                        <span class="contagem">119</span>
+                    </a>
+                    <a href="#" class="item-categoria" onclick="selecionarCategoria(this, 'RÁDIOS', ['canal_radio_1.png', 'canal_radio_2.png'], 22); return false;">
+                        <span class="nome-categoria">RÁDIOS</span>
+                        <span class="contagem">22</span>
+                    </a>
+                    
+                    <a href="#" class="item-categoria" onclick="selecionarCategoria(this, 'TODOS CANAIS', ['canal_globo.png', 'canal_record.png', 'canal_esporte_1.png', 'canal_filmes_1.png', 'canal_aberto_1.png'], 1889); return false;">
+                        <span class="nome-categoria">TODOS CANAIS</span>
+                        <span class="contagem">1889</span>
+                    </a>
+                    
+                    <a href="#" class="item-categoria" onclick="selecionarCategoria(this, 'FAVOURITES', 'canal_generico.png', 0); return false;">
+                        <span class="nome-categoria">FAVOURITES</span>
+                        <span class="contagem">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="grade-canais-visualizacao">
+                <h1 id="titulo-grade">CANAIS | GLOBOS</h1>
+                <div class="grid-logos" id="grade-logos">
+                    </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // ----------------------------------------------------
+        // 1. Script para o Smart Hide/Show Header
+        // ----------------------------------------------------
+        let lastScrollTop = 0;
+        const header = document.querySelector('.cabecalho-principal');
+        const headerHeight = header.offsetHeight + 10;
+
+        window.addEventListener('scroll', function() {
+            let currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+
+            if (currentScroll > lastScrollTop && currentScroll > headerHeight) {
+                header.classList.add('header-hidden');
+            } else {
+                header.classList.remove('header-hidden');
+            }
+            
+            lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+        }, false);
+        
+        // ----------------------------------------------------
+        // 2. Script para Navegação de Categoria (Menu Lateral)
+        // ----------------------------------------------------
+        function selecionarCategoria(elementoClicado, nomeCategoria, logoImg, contagemCanais) {
+            // 1. Remove a classe 'ativo' de todos os links de categoria
+            const todosItens = document.querySelectorAll('.item-categoria');
+            todosItens.forEach(item => {
+                item.classList.remove('ativo');
+            });
+
+            // 2. Adiciona a classe 'ativo' ao elemento clicado
+            elementoClicado.classList.add('ativo');
+
+            // 3. Atualiza o título da grade principal
+            document.getElementById('titulo-grade').textContent = nomeCategoria;
+
+            // 4. Atualiza a Grade de Canais (Simulação de Contagem Realista)
+            const gradeContainer = document.getElementById('grade-logos');
+            gradeContainer.innerHTML = ''; // Limpa o conteúdo atual
+
+            const limiteGeracao = Math.min(contagemCanais, 100); // Limita a 100 canais visíveis
+            
+            // Verifica se logoImg é um array de nomes (Multi-Logos)
+            const isMultiLogo = Array.isArray(logoImg);
+            const logos = isMultiLogo ? logoImg : [logoImg]; // Se não for array, transforma em array de 1 item
+            const totalLogos = logos.length;
+
+            // Se for 0, mostra uma mensagem
+            if (contagemCanais === 0) {
+                gradeContainer.innerHTML = `
+                    <p style="color: #999; font-size: 1.2em; grid-column: 1 / -1; margin-top: 50px; text-align: center;">
+                        Nenhum canal encontrado nesta categoria.
+                    </p>
+                `;
+                return;
+            }
+
+            // Gera a grade de canais com a logo correta (usando o operador módulo para rotacionar as logos)
+            for (let i = 0; i < limiteGeracao; i++) {
+                // Seleciona a logo para a iteração atual (i % totalLogos garante o rodízio)
+                const logo = logos[i % totalLogos]; 
+                
+                const canalHTML = `
+                    <a href="#" class="logo-canal" title="${nomeCategoria} ${i + 1}">
+                        <img src="${logo}" alt="${nomeCategoria} ${i + 1}">
+                    </a>
+                `;
+                gradeContainer.innerHTML += canalHTML;
+            }
+            
+            // Adiciona um aviso se o número real for maior que o limite de exibição
+            if (contagemCanais > limiteGeracao) {
+                const aviso = document.createElement('p');
+                aviso.style.cssText = 'color: #E50914; margin-top: 20px; font-weight: bold; grid-column: 1 / -1; text-align: center;';
+                aviso.textContent = `Exibindo ${limiteGeracao} canais. Os demais ${contagemCanais - limiteGeracao} canais estão ocultos para manter a performance.`;
+                gradeContainer.appendChild(aviso);
+            }
+        }
+        
+        // Dispara o conteúdo inicial (CANAIS | GLOBOS) ao carregar a página
+        window.onload = function() {
+            // Tentamos simular um clique no primeiro item (Globos) para carregar o conteúdo inicial.
+            const itemInicial = document.querySelector('.item-categoria.ativo');
+            if (itemInicial) {
+                itemInicial.click(); 
+            }
+        };
+    </script>
+</body>
+</html>

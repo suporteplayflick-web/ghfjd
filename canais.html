@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clonflix IPTV - Canais ao Vivo (Player)</title>
+    
+    <link rel="stylesheet" href="estilos-iptv.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div class="tela-app">
+
+        <header class="cabecalho-principal">
+            <div class="logo">IPTV FLIX</div>
+            
+            <nav class="menu-navegacao">
+                <a href="index.html">PÁGINA INICIAL</a>
+                <a href="guia_canais.html" class="ativo">CANAIS AO VIVO</a>
+                <a href="#series">SÉRIES</a> 
+                <a href="#filmes">FILMES</a> 
+            </nav>
+            
+            <div class="acoes-usuario">
+                <a href="#"><i class="fas fa-search"></i> Busca</a>
+                <a href="#"><i class="fas fa-cog"></i> Config.</a>
+                <a href="#"><img src="perfil.jpg" alt="Perfil" class="icone-perfil"></a>
+            </div>
+        </header>
+
+        <main class="secao-canais">
+            
+            <div class="lista-canais-lateral">
+                <h2>Lista de Canais</h2>
+                <a href="#" class="item-canal ativo">
+                    <img src="canal_globo_mini.png" alt="Globo">
+                    <span class="nome-canal">Globo HD</span>
+                </a>
+                <a href="#" class="item-canal">
+                    <img src="canal_band_mini.png" alt="Band">
+                    <span class="nome-canal">Band HD</span>
+                </a>
+                <a href="#" class="item-canal">
+                    <img src="canal_esporte_mini.png" alt="Esporte">
+                    <span class="nome-canal">Esporte Plus</span>
+                </a>
+                <a href="#" class="item-canal">
+                    <img src="canal_filmes_mini.png" alt="Filmes">
+                    <span class="nome-canal">Mega Filmes</span>
+                </a>
+                <div class="aviso-rolagem">Role para ver mais canais</div>
+            </div>
+
+            <div class="player-container">
+                <div class="video-player">
+                    <i class="fas fa-tv"></i>
+                    <p>CANAL ATUAL: Globo HD</p>
+                    <p class="programa-atual">Novela das 9: (09:00 - 10:00)</p>
+                </div>
+                <div class="controles-player">
+                    <button><i class="fas fa-backward"></i></button>
+                    <button class="btn-play"><i class="fas fa-play"></i></button>
+                    <button><i class="fas fa-forward"></i></button>
+                    <span class="volume"><i class="fas fa-volume-up"></i> 80%</span>
+                </div>
+            </div>
+
+            <div class="guia-programacao-lateral">
+                <h2>Guia (EPG)</h2>
+                <div class="detalhe-canal-topo">
+                    <img src="canal_globo_mini.png" alt="Globo">
+                    <h3>Globo HD</h3>
+                </div>
+
+                <div class="lista-programas">
+                    <div class="item-programa ativo">
+                        <span class="hora">09:00</span>
+                        <span class="titulo-programa">Novela das 9: Segredos...</span>
+                    </div>
+                    <div class="item-programa">
+                        <span class="hora">10:00</span>
+                        <span class="titulo-programa">Jornal Nacional</span>
+                    </div>
+                    <div class="item-programa">
+                        <span class="hora">10:30</span>
+                        <span class="titulo-programa">Futebol: Campeonato Brasileiro</span>
+                    </div>
+                    <div class="item-programa">
+                        <span class="hora">12:30</span>
+                        <span class="titulo-programa">Série da Tarde: Crime e Mistério</span>
+                    </div>
+                    <div class="item-programa">
+                        <span class="hora">13:30</span>
+                        <span class="titulo-programa">Filme: Comédia Romântica</span>
+                    </div>
+                    <div class="item-programa">
+                        <span class="hora">15:00</span>
+                        <span class="titulo-programa">Sessão da Tarde Clássica</span>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+        
+    </div>
+
+    <script>
+        let lastScrollTop = 0;
+        const header = document.querySelector('.cabecalho-principal');
+        const headerHeight = header.offsetHeight + 10; 
+
+        window.addEventListener('scroll', function() {
+            let currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+
+            if (currentScroll > lastScrollTop && currentScroll > headerHeight) {
+                header.classList.add('header-hidden');
+            } else {
+                header.classList.remove('header-hidden');
+            }
+            
+            lastScrollTop = currentScroll <= 0 ? 0 : currentScroll; 
+        }, false);
+    </script>
+</body>
+</html>

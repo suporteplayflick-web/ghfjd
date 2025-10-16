@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clonflix IPTV - Página Inicial</title>
+    
+    <link rel="stylesheet" href="estilos-iptv.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div class="tela-app">
+
+        <header class="cabecalho-principal">
+            <div class="logo">IPTV FLIX</div>
+            
+            <nav class="menu-navegacao">
+                <a href="index.html" class="ativo">PÁGINA INICIAL</a>
+                <a href="guia_canais.html">CANAIS AO VIVO</a>
+                <a href="#series">SÉRIES</a>
+                <a href="#filmes">FILMES</a>
+            </nav>
+            
+            <div class="acoes-usuario">
+                <a href="#"><i class="fas fa-search"></i> Busca</a>
+                <a href="#"><i class="fas fa-cog"></i> Config.</a>
+                <a href="#"><img src="perfil.jpg" alt="Perfil" class="icone-perfil"></a>
+            </div>
+        </header>
+
+        <section class="secao-hero-live" id="filme-destaque">
+            <div class="player-miniatura">
+                <i class="fas fa-star" style="color: yellow;"></i> 
+                <p>DESTAQUE DA SEMANA:</p>
+                <div class="botoes-live">
+                    <button class="btn-assistir"><i class="fas fa-play"></i> Assistir</button>
+                    <button class="btn-grade"><i class="fas fa-info-circle"></i> Mais Informações</button>
+                </div>
+            </div>
+        </section>
+
+        <main class="secoes-carrossel">
+
+            <div class="carrossel" id="filmes">
+                <h2>Novos Filmes Adicionados</h2>
+                <div class="lista-miniaturas">
+                    <a href="#" class="miniatura"><img src="guerra_civil.png" alt="Guerra Civil (Ação)"></a>
+                    <a href="#" class="miniatura"><img src="a_substancia.png" alt="A Substância (Suspense)"></a>
+                    <a href="#" class="miniatura"><img src="mickey_17.png" alt="Mickey 17 (Ficcao)"></a>
+                    <a href="#" class="miniatura"><img src="os_rejeitados.png" alt="Os Rejeitados (Drama)"></a>
+                    <a href="#" class="miniatura"><img src="a_sociedade_da_neve.png" alt="A Sociedade da Neve (Sobrevivência)"></a>
+                </div>
+            </div>
+
+            <div class="carrossel" id="series">
+                <h2>Séries Lançadas Recentemente</h2>
+                <div class="lista-miniaturas">
+                    <a href="#" class="miniatura"><img src="stranger_things_5.png" alt="Stranger Things 5 (Fantasia)"></a>
+                    <a href="#" class="miniatura"><img src="the_witcher_4.png" alt="The Witcher 4 (Fantasia)"></a>
+                    <a href="#" class="miniatura"><img src="silo_3.png" alt="Silo 3ª Temporada (Sci-fi)"></a>
+                    <a href="#" class="miniatura"><img src="a_diplomata_3.png" alt="A Diplomata 3ª Temporada (Suspense)"></a>
+                    <a href="#" class="miniatura"><img src="cobra_kai.png" alt="Cobra Kai (Ação)"></a>
+                </div>
+            </div>
+
+            <div class="carrossel">
+                <h2>Filmes de Ação e Aventura</h2>
+                <div class="lista-miniaturas">
+                    <a href="#" class="miniatura"><img src="filme_acao_1.png" alt="Filme Ação 1"></a>
+                    <a href="#" class="miniatura"><img src="filme_acao_2.png" alt="Cobra Kai: O Filme"></a>
+                    <a href="#" class="miniatura"><img src="filme_acao_3.png" alt="Missão Impossível: Acerto Final"></a>
+                    <a href="#" class="miniatura"><img src="filme_acao_4.png" alt="Thunderbolts*"></a>
+                    <a href="#" class="miniatura"><img src="filme_acao_5.png" alt="Predador: Badlands"></a>
+                </div>
+            </div>
+            
+        </main>
+        
+        <footer class="barra-inferior">
+            <a href="#" class="link-iptv"><i class="fas fa-tv"></i> Todos os Canais (EPG)</a>
+            <a href="#" class="link-iptv"><i class="fas fa-history"></i> Conteúdo Reprisado (Catch Up)</a>
+        </footer>
+    </div>
+
+    <script>
+        let lastScrollTop = 0;
+        const header = document.querySelector('.cabecalho-principal');
+        const headerHeight = header.offsetHeight + 10; 
+
+        window.addEventListener('scroll', function() {
+            let currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+
+            if (currentScroll > lastScrollTop && currentScroll > headerHeight) {
+                header.classList.add('header-hidden');
+            } else {
+                header.classList.remove('header-hidden');
+            }
+            
+            lastScrollTop = currentScroll <= 0 ? 0 : currentScroll; 
+        }, false);
+    </script>
+</body>
+</html>
